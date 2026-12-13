@@ -6,7 +6,7 @@ set -euo pipefail
 LOCATION="${LOCATION:-uksouth}"
 RG="${RG:-rg-golden-images}"
 GALLERY="${GALLERY:-gal_golden_images}"
-DEFINITION="${DEFINITION:-winsrv2022-azure-edition}"
+DEFINITION="${DEFINITION:-winsrv2025-azure-edition}"
 PUBLISHER="${PUBLISHER:-MyCompany}"
 
 echo "==> Resource group $RG"
@@ -22,7 +22,7 @@ az sig image-definition create \
   --gallery-image-definition "$DEFINITION" \
   --publisher "$PUBLISHER" \
   --offer WindowsServer \
-  --sku 2022-datacenter-azure-edition \
+  --sku 2025-datacenter-azure-edition \
   --os-type Windows \
   --os-state Generalized \
   --hyper-v-generation V2 \

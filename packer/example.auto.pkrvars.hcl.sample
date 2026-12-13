@@ -1,8 +1,8 @@
-# Copy to `winsrv2022.auto.pkrvars.hcl` (git-ignored) and fill in.
+# Copy to `winsrv2025.auto.pkrvars.hcl` (git-ignored) and fill in.
 subscription_id     = "00000000-0000-0000-0000-000000000000"
 location            = "uksouth"
 resource_group      = "rg-golden-images"
 gallery_name        = "gal_golden_images"
-image_definition    = "winsrv2022-azure-edition"
+image_definition    = "winsrv2025-azure-edition"
 image_version       = "1.0.0"
 replication_regions = ["uksouth"]

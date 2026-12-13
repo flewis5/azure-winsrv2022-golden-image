@@ -4,7 +4,7 @@ param(
     [string]$Location   = 'uksouth',
     [string]$Rg         = 'rg-golden-images',
     [string]$Gallery    = 'gal_golden_images',
-    [string]$Definition = 'winsrv2022-azure-edition',
+    [string]$Definition = 'winsrv2025-azure-edition',
     [string]$Publisher  = 'MyCompany'
 )
 $ErrorActionPreference = 'Stop'
@@ -17,7 +17,7 @@ az sig image-definition create `
   --gallery-image-definition $Definition `
   --publisher $Publisher `
   --offer WindowsServer `
-  --sku 2022-datacenter-azure-edition `
+  --sku 2025-datacenter-azure-edition `
   --os-type Windows `
   --os-state Generalized `
   --hyper-v-generation V2 `

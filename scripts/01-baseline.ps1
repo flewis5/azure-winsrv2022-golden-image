@@ -1,4 +1,4 @@
-# Baseline configuration for the Windows Server 2022 golden image.
+# Baseline configuration for the Windows Server 2025 golden image.
 $ErrorActionPreference = 'Stop'
 $ProgressPreference    = 'SilentlyContinue'
 

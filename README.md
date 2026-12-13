@@ -1,8 +1,10 @@
-# Azure Windows Server 2022 Golden Image
+# Azure Windows Server 2025 Golden Image
 
-Build a patched, hardened Windows Server 2022 image in Azure, store it in an **Azure Compute Gallery**, and deploy VMs from it. Built with **Packer**, so every image is repeatable and the same every time.
+Build a patched, hardened Windows Server 2025 image in Azure, store it in an **Azure Compute Gallery**, and deploy VMs from it. Built with **Packer**, so every image is repeatable and the same every time.
 
 Written for people who don't get much hands-on time with this in their day job. Every step says what to run and why.
+
+> **Now builds Windows Server 2025** (Datacenter: Azure Edition, Gen 2), the latest Windows Server release on Azure. The repo name still says 2022 so existing links keep working. Already ran the 2022 version? Re-run Step 4: it creates the new `winsrv2025-azure-edition` image definition next to the old one.
 
 ---
 
@@ -12,14 +14,14 @@ A golden image is a "master copy" of a server. Instead of building every VM by h
 
 ```
 Azure Marketplace image  ->  Packer build VM  ->  configure + patch + sysprep  ->  Compute Gallery  ->  your VMs
- (Windows Server 2022)       (temporary)           (scripts/)                      (versioned image)
+ (Windows Server 2025)       (temporary)           (scripts/)                      (versioned image)
 ```
 
 ## What's in this repo
 
 | Path | What it does |
 |---|---|
-| `packer/winsrv2022.pkr.hcl` | The Packer template: what to build, where, and in what order |
+| `packer/winsrv2025.pkr.hcl` | The Packer template: what to build, where, and in what order |
 | `packer/example.auto.pkrvars.hcl.sample` | Your settings (subscription, region, version) |
 | `scripts/01-baseline.ps1` | UK time zone and locale, RDP NLA, disables SMBv1 and TLS 1.0/1.1, Defender, common tools |
 | `scripts/02-cleanup.ps1` | Shrinks the image (component store, temp files, logs) |
@@ -90,17 +92,17 @@ chmod +x infra/setup-gallery.sh
 This creates:
 - Resource group `rg-golden-images` in `uksouth`
 - Gallery `gal_golden_images`
-- Image definition `winsrv2022-azure-edition` (Gen 2, Trusted Launch supported)
+- Image definition `winsrv2025-azure-edition` (Gen 2, Trusted Launch supported)
 
 Want different names? Set them first, for example `RG=rg-images LOCATION=ukwest ./infra/setup-gallery.sh`, and use the same names in Step 5.
 
 ### Step 5: Fill in your settings
 
 ```bash
-cp packer/example.auto.pkrvars.hcl.sample packer/winsrv2022.auto.pkrvars.hcl
+cp packer/example.auto.pkrvars.hcl.sample packer/winsrv2025.auto.pkrvars.hcl
 ```
 
-Open `packer/winsrv2022.auto.pkrvars.hcl` and set at least `subscription_id`. This file is git-ignored so your IDs never end up on GitHub.
+Open `packer/winsrv2025.auto.pkrvars.hcl` and set at least `subscription_id`. This file is git-ignored so your IDs never end up on GitHub.
 
 ### Step 6: Initialise and check the template
 
@@ -121,7 +123,7 @@ packer build .
 
 What happens (roughly 45 to 90 minutes, mostly Windows Update):
 
-1. Packer creates a temporary resource group and a Windows Server 2022 VM
+1. Packer creates a temporary resource group and a Windows Server 2025 VM
 2. Connects over WinRM (HTTPS) with a random password
 3. Runs `01-baseline.ps1`
 4. Installs all Windows updates, rebooting as needed
@@ -141,7 +143,7 @@ packer build -on-error=ask .
 az sig image-version list \
   --resource-group rg-golden-images \
   --gallery-name gal_golden_images \
-  --gallery-image-definition winsrv2022-azure-edition \
+  --gallery-image-definition winsrv2025-azure-edition \
   --output table
 ```
 
@@ -151,7 +153,7 @@ az sig image-version list \
 IMAGE_ID=$(az sig image-version show \
   --resource-group rg-golden-images \
   --gallery-name gal_golden_images \
-  --gallery-image-definition winsrv2022-azure-edition \
+  --gallery-image-definition winsrv2025-azure-edition \
   --gallery-image-version 1.0.0 \
   --query id -o tsv)
 

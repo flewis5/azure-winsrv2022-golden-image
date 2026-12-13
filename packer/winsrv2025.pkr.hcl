@@ -36,7 +36,7 @@ variable "gallery_name" {
 
 variable "image_definition" {
   type    = string
-  default = "winsrv2022-azure-edition"
+  default = "winsrv2025-azure-edition"
 }
 
 variable "image_version" {
@@ -62,7 +62,7 @@ variable "timezone" {
 
 # ---------- Source ----------
 
-source "azure-arm" "winsrv2022" {
+source "azure-arm" "winsrv2025" {
   # Uses your current `az login` session, so no client secret is needed.
   use_azure_cli_auth = true
   subscription_id    = var.subscription_id
@@ -73,7 +73,7 @@ source "azure-arm" "winsrv2022" {
   os_type         = "Windows"
   image_publisher = "MicrosoftWindowsServer"
   image_offer     = "WindowsServer"
-  image_sku       = "2022-datacenter-azure-edition"
+  image_sku       = "2025-datacenter-azure-edition"
   image_version   = "latest"
 
   # Packer creates and deletes its own temporary resource group for the build VM.
@@ -95,7 +95,7 @@ source "azure-arm" "winsrv2022" {
 
   azure_tags = {
     purpose    = "golden-image-build"
-    os         = "windows-server-2022"
+    os         = "windows-server-2025"
     built_with = "packer"
   }
 }
@@ -103,8 +103,8 @@ source "azure-arm" "winsrv2022" {
 # ---------- Build ----------
 
 build {
-  name    = "winsrv2022-golden"
-  sources = ["source.azure-arm.winsrv2022"]
+  name    = "winsrv2025-golden"
+  sources = ["source.azure-arm.winsrv2025"]
 
   # 1. Baseline config (timezone, features, hardening, tools)
   provisioner "powershell" {
