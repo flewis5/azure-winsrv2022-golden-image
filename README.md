@@ -4,7 +4,7 @@ Build a patched, hardened Windows Server 2025 image in Azure, store it in an **A
 
 Written for people who don't get much hands-on time with this in their day job. Every step says what to run and why.
 
-> **Now builds Windows Server 2025** (Datacenter: Azure Edition, Gen 2), the latest Windows Server release on Azure. The repo name still says 2022 so existing links keep working. Already ran the 2022 version? Re-run Step 4: it creates the new `winsrv2025-azure-edition` image definition next to the old one.
+> **Now builds Windows Server 2025** (Datacenter: Azure Edition, Gen 2), the latest Windows Server release on Azure. Already ran the 2022 version? Re-run Step 4: it creates the new `winsrv2025-azure-edition` image definition next to the old one.
 
 ---
 
@@ -70,8 +70,8 @@ The Packer template uses `use_azure_cli_auth = true`, so it reuses this login. N
 ### Step 3: Clone this repo
 
 ```bash
-git clone https://github.com/flewis5/azure-winsrv2022-golden-image.git
-cd azure-winsrv2022-golden-image
+git clone https://github.com/flewis5/azure-winsrv2025-golden-image.git
+cd azure-winsrv2025-golden-image
 ```
 
 ### Step 4: Create the gallery (one-off)

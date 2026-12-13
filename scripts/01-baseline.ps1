@@ -13,10 +13,12 @@ Set-WinHomeLocation -GeoId 242
 Write-Output '==> Enabling RDP Network Level Authentication'
 Set-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp' -Name UserAuthentication -Value 1
 
+# Already off by default on Server 2025; kept so the setting is enforced.
 Write-Output '==> Disabling SMBv1'
 Disable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol -NoRestart -ErrorAction SilentlyContinue | Out-Null
 Set-SmbServerConfiguration -EnableSMB1Protocol $false -Force
 
+# Already off by default on Server 2025; kept so the setting is enforced.
 Write-Output '==> Disabling TLS 1.0 / 1.1'
 foreach ($ver in 'TLS 1.0','TLS 1.1') {
     foreach ($side in 'Server','Client') {
